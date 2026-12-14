@@ -17,7 +17,7 @@ for p in $pages; do
   grep -q 'aria-current="page"' "$p" || f "$p: no aria-current"
   grep -q 'href="/' "$p" && f "$p: root-absolute href"
   # every local href resolves
-  for h in $(grep -o 'href="[^"#:]\+' "$p" | sed 's/href="//' | grep -v '^//'); do
+  for h in $(sed 's/<!--.*-->//' "$p" | grep -o '\(href\|src\)="[^"]*"' | sed 's/^[a-z]*="//; s/"$//; s/#.*//' | grep -v ':' | grep -v '^$'); do
     [ -f "$h" ] || f "$p: broken link $h"
   done
 done
