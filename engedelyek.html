@@ -3,119 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Engedélyek | Fire-Work Safety Kft.</title>
-  <meta name="description" content="Telepengedély, működési engedély, környezetvédelmi engedélyek, KTJ és KÜJ számok, hulladékbevallások teljes körű intézése.">
-  <meta name="theme-color" content="#237F52">
-  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <title>Telepengedélyek, működési engedélyek teljes körű intézése | Fire-Work Safety Kft.</title>
+  <meta name="description" content="Elfoglalt? Sokat dolgozik? Elege van a sorban állásból? Mi segítünk Önnek!">
+  <meta name="theme-color" content="#1C1A17">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;family=Work+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js"></script>
 </head>
-<body>
+<body class="no-hero">
 
-<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
+<a class="skip-link" href="#main">Ugrás a tartalomra</a>
 
 <header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html">
-      <img src="img/mark.svg" alt="" width="36" height="36">
-      <span><b>Fire-Work Safety Kft.</b><small>Munkavédelem Center</small></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="fomenu">Menü</button>
-    <nav id="fomenu" class="nav" aria-label="Főmenü">
+  <div class="container header-inner">
+    <nav class="main-nav" id="fomenu" aria-label="Főmenü">
       <ul>
-        <li><a href="index.html">Kezdőlap</a></li>
-        <li><a href="szolgaltatasok.html" aria-current="page">Szolgáltatások</a></li>
-        <li><a href="referenciak.html">Referenciák</a></li>
-        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        <li><a href="index.html#szolgaltatasok">Szolgáltatások</a></li>
+        <li><a href="index.html#referenciak">Referenciák</a></li>
+        <li><a href="index.html#rolunk">Rólunk</a></li>
+        <li><a href="index.html#kapcsolat">Kapcsolat</a></li>
       </ul>
+      <p class="nav-phones"><a href="tel:+36209541018">+36-20-954-1018</a><a href="tel:+36206653685">+36-20-665-3685</a></p>
     </nav>
-    <a class="btn btn--signal header-tel" href="tel:+36209541018"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1l-2.2 2.23z"/></svg><span>+36-20-954-1018</span></a>
+    <p class="header-phones">
+      <a href="tel:+36209541018">+36-20-954-1018</a>
+      <a href="tel:+36206653685">+36-20-665-3685</a>
+    </p>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü megnyitása"><span></span></button>
   </div>
 </header>
 
-<main id="tartalom">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Morzsamenü">
-      <ol><li><a href="index.html">Kezdőlap</a></li><li><a href="szolgaltatasok.html">Szolgáltatások</a></li><li aria-current="page">Engedélyek</li></ol>
-    </nav>
-    <header class="page-head">
-      <div class="plate plate--green">
-        <img src="img/sign-engedelyek.svg" alt="" width="112" height="112">
-        <h1>Telep&shy;engedélyek, működési engedélyek teljes körű intézése</h1>
-      </div>
-    </header>
-    <div class="service">
-      <div class="prose">
-        <p>Elfoglalt? Sokat dolgozik? Elege van a sorban állásból? Nem tudja, milyen dokumentumokat kell beszereznie és hol? Mi segítünk Önnek! Nem kell idegeskednie, mi állunk sorban Ön helyett a megfelelő hivatalban. Ön csak hátradől, vagy végzi a munkáját, amíg mi házhoz visszük Önnek a szükséges engedélyt!</p>
-        <ul class="ticks">
-          <li>Telepengedély</li>
-          <li>Működési engedély</li>
-          <li>Környezetvédelmi engedélyeztetések</li>
-          <li>KTJ, KÜJ számok igénylése</li>
-          <li>Hulladékbevallások ügyintézése</li>
-          <li>Pontforrás-engedélyek</li>
-        </ul>
-      </div>
-      <aside class="service__aside">
-        <!-- FOTÓ HELYE: cserélje a <div>-et erre: <img class="photo" src="img/foto-....jpg" alt="..."> -->
-        <div class="photo" role="img" aria-label="Fotó helye: Engedélyek"><span>Fotó helye</span></div>
-        <div class="callout">
-          <h2>Hívjon minket</h2>
-          <p class="tels"><a href="tel:+36209541018">+36-20-954-1018</a><a href="tel:+36206653685">+36-20-665-3685</a></p>
-          <a class="btn btn--green" href="mailto:info@munkavedelemcenter.hu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.7l8 5.5 8-5.5V7h-.4L12 12.2z"/></svg><span>E-mail küldése</span></a>
-        </div>
-      </aside>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="crumbs mono"><a href="index.html">Kezdőlap</a><span aria-hidden="true">/</span><a href="index.html#szolgaltatasok">Szolgáltatások</a><span aria-hidden="true">/</span><span>09</span></p>
+      <h1 data-reveal data-split>Telep&shy;engedélyek, működési engedélyek teljes körű intézése</h1>
     </div>
-    <section class="others" aria-labelledby="tovabbi">
-      <h2 id="tovabbi">További szolgáltatások</h2>
-<ul class="register register--compact">
-  <li class="register__item"><a class="register__link" href="munkavedelem.html"><img src="img/sign-munkavedelem.svg" alt="" width="48" height="48"><h3>Munkavédelem</h3></a></li>
-  <li class="register__item"><a class="register__link" href="tuzvedelem.html"><img src="img/sign-tuzvedelem.svg" alt="" width="48" height="48"><h3>Tűzvédelem</h3></a></li>
-  <li class="register__item"><a class="register__link" href="kornyezetvedelem.html"><img src="img/sign-kornyezetvedelem.svg" alt="" width="48" height="48"><h3>Környezetvédelem</h3></a></li>
-  <li class="register__item"><a class="register__link" href="erintesvedelem.html"><img src="img/sign-erintesvedelem.svg" alt="" width="48" height="48"><h3>Érintésvédelem</h3></a></li>
-  <li class="register__item"><a class="register__link" href="villamvedelem.html"><img src="img/sign-villamvedelem.svg" alt="" width="48" height="48"><h3>Villámvédelem</h3></a></li>
-  <li class="register__item"><a class="register__link" href="munkaegeszsegugy.html"><img src="img/sign-munkaegeszsegugy.svg" alt="" width="48" height="48"><h3>Munkaegészségügy</h3></a></li>
-  <li class="register__item"><a class="register__link" href="oktatas.html"><img src="img/sign-oktatas.svg" alt="" width="48" height="48"><h3>Oktatás</h3></a></li>
-  <li class="register__item"><a class="register__link" href="tanfolyamok.html"><img src="img/sign-tanfolyamok.svg" alt="" width="48" height="48"><h3>Tanfolyamok</h3></a></li>
-</ul>
-    </section>
-  </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="service-layout">
+        <div class="prose">
+          <p>Elfoglalt? Sokat dolgozik? Elege van a sorban állásból? Nem tudja, milyen dokumentumokat kell beszereznie és hol? Mi segítünk Önnek! Nem kell idegeskednie, mi állunk sorban Ön helyett a megfelelő hivatalban. Ön csak hátradől, vagy végzi a munkáját, amíg mi házhoz visszük Önnek a szükséges engedélyt!</p>
+          <ul class="ticks" data-reveal>
+            <li>Telepengedély</li>
+            <li>Működési engedély</li>
+            <li>Környezetvédelmi engedélyeztetések</li>
+            <li>KTJ, KÜJ számok igénylése</li>
+            <li>Hulladékbevallások ügyintézése</li>
+            <li>Pontforrás-engedélyek</li>
+          </ul>
+        </div>
+        <aside class="service-aside">
+          <div class="media-frame" style="--cover: var(--paper)">
+            <!-- FOTÓ HELYE: cserélje a <div>-et erre: <img class="photo" src="img/engedelyek.jpg" alt="..."> -->
+            <div class="photo photo--light" role="img" aria-label="Fotó helye: Telepengedélyek, működési engedélyek teljes körű intézése"><span class="mono">Fotó helye</span></div>
+          </div>
+          <div class="aside-card" data-reveal>
+            <p class="mono">Telefon</p>
+            <a class="tel" href="tel:+36209541018">+36-20-954-1018</a>
+            <a class="tel" href="tel:+36206653685">+36-20-665-3685</a>
+            <a class="btn btn-primary btn-mail" href="mailto:info@munkavedelemcenter.hu">info@munkavedelemcenter.hu</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="others">
+        <h2 data-reveal data-split>További szolgáltatások</h2>
+      <div class="ledger ledger--light">
+        <a class="ledger-row" href="munkavedelem.html" data-reveal="slide">
+          <span class="ledger-code mono">01</span>
+          <h3>Munkavédelem</h3>
+          <p>Némi aggodalommal gondol arra, mi lesz, ha a munkavédelmi felügyelőség kopogtat az ajtaján?</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="tuzvedelem.html" data-reveal="slide">
+          <span class="ledger-code mono">02</span>
+          <h3>Tűzvédelem</h3>
+          <p>A tűzvédelem elsődleges feladata a megelőzés. Egyszerűbb és olcsóbb megelőzni a bajt, mint utána kapkodni.</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="kornyezetvedelem.html" data-reveal="slide">
+          <span class="ledger-code mono">03</span>
+          <h3>Környezetvédelem</h3>
+          <p>Nem ismeri a környezetvédelmi jogszabályokat? Nem látja át, milyen adatszolgáltatási kötelezettségei vannak?</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="erintesvedelem.html" data-reveal="slide">
+          <span class="ledger-code mono">04</span>
+          <h3>Érintésvédelmi felülvizsgálatok</h3>
+          <p>Felülvizsgálatok elvégeztetése a létesítmény üzemeltetőjének kötelezettsége!</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="villamvedelem.html" data-reveal="slide">
+          <span class="ledger-code mono">05</span>
+          <h3>Villámvédelmi felülvizsgálatok</h3>
+          <p>A villámvédelem szabványossági felülvizsgálatának gyakoriságát a 26/2005. (V. 28.) OTSZ BM rendelet, valamint az ÖTM 9/2008. (II. 22.) rendelet határozza meg.</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="munkaegeszsegugy.html" data-reveal="slide">
+          <span class="ledger-code mono">06</span>
+          <h3>Munkaegészségügyi feladatok</h3>
+          <p>Most a célvizsgálat során az OMMF ellenőrzi, hogy a foglalkozás-egészségügy közreműködött-e.</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="oktatas.html" data-reveal="slide">
+          <span class="ledger-code mono">07</span>
+          <h3>Oktatás</h3>
+          <p>Az oktatások célja, hogy megismertessük a dolgozókat a szakterületekre vonatkozó biztonsági-, környezeti-, munka- és tűzvédelmi előírásokkal, követelményekkel.</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ledger-row" href="tanfolyamok.html" data-reveal="slide">
+          <span class="ledger-code mono">08</span>
+          <h3>Tanfolyamok megszervezése és teljes körű lebonyolítása</h3>
+          <p>Elsősegély-tanfolyam, tűzvédelmi szakvizsga, könnyű- és nehézgépkezelői tanfolyam.</p>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="site-footer__grid">
-      <div class="site-footer__brand">
-        <b>Fire-Work Safety Kft.</b>
-        <p>Teljes körű munkavédelmi, tűzvédelmi és környezetvédelmi szolgáltatás mind eseti, mind folyamatos megbízás alapján.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Fire-Work Safety Kft.</p>
       </div>
       <div>
-        <h2>Kapcsolat</h2>
-        <p class="tels"><a href="tel:+36209541018">+36-20-954-1018</a><a href="tel:+36206653685">+36-20-665-3685</a></p>
-        <p><a href="mailto:info@munkavedelemcenter.hu">info@munkavedelemcenter.hu</a></p>
-        <p>Fax: <span class="nowrap">+36-26-301-658</span>, <span class="nowrap">+36-26-310-446</span></p>
-      </div>
-      <nav aria-label="Lábléc">
-        <h2>Oldalak</h2>
-        <ul>
-          <li><a href="index.html">Kezdőlap</a></li>
-          <li><a href="szolgaltatasok.html">Szolgáltatások</a></li>
-          <li><a href="referenciak.html">Referenciák</a></li>
-          <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        <p class="mono">Telefon</p>
+        <ul class="footer-list">
+          <li><a href="tel:+36209541018">+36-20-954-1018</a></li>
+          <li><a href="tel:+36206653685">+36-20-665-3685</a></li>
         </ul>
-      </nav>
+      </div>
+      <div>
+        <p class="mono">E-mail és fax</p>
+        <ul class="footer-list">
+          <li><a href="mailto:info@munkavedelemcenter.hu">info@munkavedelemcenter.hu</a></li>
+          <li>Fax: +36-26-301-658</li>
+          <li>Fax: +36-26-310-446</li>
+        </ul>
+      </div>
     </div>
-    <p class="site-footer__base">© Fire-Work Safety Kft.</p>
+    <p class="footer-base">© Fire-Work Safety Kft.</p>
   </div>
 </footer>
-
-<div class="callbar">
-  <a class="btn btn--signal" href="tel:+36209541018"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1l-2.2 2.23z"/></svg><span>Hívás</span></a>
-  <a class="btn btn--green" href="mailto:info@munkavedelemcenter.hu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.7l8 5.5 8-5.5V7h-.4L12 12.2z"/></svg><span>E-mail</span></a>
-</div>
 
 </body>
 </html>
