@@ -120,6 +120,10 @@ p { margin: 0 0 1em; }
 /* Leave the left side of the header free for the docked brand */
 @media (min-width: 961px) {
   .has-brand .header-inner { padding-left: calc(clamp(20px, 4vw, 40px) + 220px + 32px); }
+  /* Docked brand sits centred between the screen edge and the menu (brand ≈ 218px wide) */
+  .site-header.is-scrolled .brand-float {
+    left: calc((max(0px, (100% - var(--container)) / 2) + clamp(20px, 4vw, 40px) + 220px + 32px - 218px) / 2);
+  }
 }
 @media (max-width: 639px) {
   .site-header .brand-float, .site-header.is-scrolled .brand-float {
