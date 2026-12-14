@@ -18,9 +18,14 @@ A new, better website for munkavedelemcenter.hu (Fire-Work Safety Kft.). The fir
 ## Anti-goals
 - Another long scroll page with everything on it.
 - Reusing the old look (navy/cream/gold, Newsreader serif, numbered 01–09 rows).
+- **Looking like a generic AI-built site** (owner's explicit requirement). Avoid: Inter/Roboto-style default fonts, purple or teal gradients, soft rounded cards with a centred icon and three lines of text, glassmorphism, emoji, "hero with a blob", identical section rhythm on every page, and filler copy.
 
 ## Content source
-All texts, the 9 services, 30 references and the contact details come from `index.html` at commit 0e70b0b, which already holds the cleaned, verbatim text. Open content items carry over unchanged and are still flagged to the owner: "Ésszerűbb"/"Észszerűbb", the outdated OMMF/legal references, possibly dead client links, and the missing photos.
+All texts, the 9 services, 30 references and the contact details come from `index.html` at commit 0e70b0b, which already holds the cleaned, verbatim text. Owner decisions (2026-12-14):
+- Spell it **"Észszerűbb"**, not "Ésszerűbb".
+- **Client links stay as they are** for now.
+- **Photos**: the owner will send them. Until then each photo has a clearly marked placeholder slot, sized for the final image.
+- Still flagged, unchanged: the outdated OMMF/legal references.
 
 ## Approaches considered
 1. **Hand-written static HTML pages, one shared CSS and JS file (chosen).** There's nothing to install (the machine has no Node or Python), and the files upload anywhere. The trade-off is that the header and footer are copied into every page, so a menu change touches 13 files. That is acceptable at this size.
@@ -39,10 +44,13 @@ All texts, the 9 services, 30 references and the contact details come from `inde
 Menu on every page: Kezdőlap · Szolgáltatások · Referenciák · Kapcsolat, plus a phone button. The current page is highlighted. On mobile the menu collapses into a menu button, and a fixed bottom bar offers Call / Email.
 
 ## Look (builder's call, stated to owner)
-- White and light-grey base, with **deep safety green** as the main colour (headers, links, icons) and a **warm amber** accent used only on call-to-action buttons.
-- One modern sans-serif font family from Google Fonts (e.g. "Inter" or "Manrope"), with large, readable body text.
-- Each service gets a simple line icon (inline SVG) so the cards read at a glance without photos.
-- Photo slots are clearly marked placeholders until the owner supplies real images.
+Direction: **safety signage and technical documentation**, the visual world this company actually works in. That means emergency-exit green, the black-and-yellow of warning tape, the ruled grid of an inspection report (jegyzőkönyv), and the numbering of regulations. Rendered with restraint, it should feel like a serious specialist firm, not a template.
+- **Colour:** an off-white "paper" base with near-black ink. Signage green (as on exit signs) is the main colour, and signal yellow is used sparingly for one highlight and the call button. Flat colour only, with no gradients.
+- **Type:** a condensed industrial grotesk for headings (e.g. Barlow Condensed or Archivo Narrow) and a sturdy, readable sans-serif for body text. Regulation numbers, dates and phone numbers are set in a monospaced or tabular style, like a report.
+- **Service browser:** a register or index, not soft icon cards. It is a ruled list or grid with code-like labels (e.g. "MV-01 Munkavédelem"), the teaser and an arrow, and it reacts clearly on hover and tap. Any icons follow pictogram style (thick strokes, square ends), like real safety signs.
+- **Layout:** sharp corners, visible rules and hairlines, and an asymmetric grid. Each page type gets its own rhythm.
+- **Photos:** framed slots with a "Fotó helye" label until the owner's photos arrive.
+The builder uses the frontend-design skill to refine this direction before writing CSS.
 
 ## Left to the builder
 Exact shades, spacing, icon drawings, card teaser wording (taken from each service's first sentence), and which 6–8 references to feature on the homepage.
