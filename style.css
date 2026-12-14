@@ -261,6 +261,8 @@ p { margin: 0 0 1em; }
 .ledger-row:hover { background: rgba(245,242,236,.04); padding-inline: 16px; }
 .ledger-row:hover .ledger-arrow { transform: translateX(6px); }
 .ledger-row:hover h3 { color: #E0B27F; }
+/* Service names: larger, vertically centred between the row lines */
+.ledger-row h3 { align-self: center; font-size: clamp(1.5rem, 2.2vw, 1.85rem); }
 @media (max-width: 800px) {
   .ledger-row { grid-template-columns: 48px minmax(0, 1fr) 24px; gap: 8px 14px; padding: 24px 0; }
   .ledger-row p { grid-column: 2 / 3; }
