@@ -7,13 +7,31 @@ document.addEventListener('DOMContentLoaded', function () {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Header: solid once the page is scrolled ---------- */
+  /* ---------- Header: solid (and brand docked) once scrolled past 60px ---------- */
   var header = document.querySelector('.site-header');
   function onScrollHeader() {
-    if (header) header.classList.toggle('is-solid', window.scrollY > 40);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 60);
   }
   onScrollHeader();
   window.addEventListener('scroll', onScrollHeader, { passive: true });
+
+  /* ---------- Brand label: resting spot = just above the hero title ---------- */
+  var brand = document.querySelector('.brand-float');
+  var heroTitle = document.querySelector('.hero h1');
+  function placeBrand() {
+    if (!brand || !heroTitle) return;
+    var gap = parseFloat(getComputedStyle(heroTitle).marginTop) || 0;
+    var top = heroTitle.getBoundingClientRect().top + window.scrollY - gap;
+    // Snap into place without animating (only the scroll docking animates)
+    brand.style.transition = 'none';
+    root.style.setProperty('--brand-top', Math.round(top) + 'px');
+    void brand.offsetHeight;
+    brand.style.transition = '';
+  }
+  placeBrand();
+  window.addEventListener('resize', placeBrand);
+  window.addEventListener('load', placeBrand);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBrand);
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('.nav-toggle');

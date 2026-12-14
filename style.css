@@ -100,8 +100,36 @@ p { margin: 0 0 1em; }
   color: var(--paper);
   transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease);
 }
-.site-header.is-solid, .no-hero .site-header { background: rgba(28, 26, 23, .96); box-shadow: 0 1px 0 var(--line-dark); }
+.site-header.is-scrolled { background: #1C1A17; box-shadow: 0 1px 0 var(--line-dark); }
+.no-hero .site-header { background: rgba(28, 26, 23, .96); box-shadow: 0 1px 0 var(--line-dark); }
 .header-inner { display: flex; align-items: center; gap: 32px; min-height: var(--header-h); }
+
+/* Brand label: rests above the hero title, docks in the header once scrolled.
+   --brand-top is measured by script.js; the clamp is the no-JS fallback. */
+.site-header .brand-float {
+  position: fixed; z-index: 1; margin: 0;
+  line-height: 1.65;
+  top: var(--brand-top, clamp(160px, 100svh - 520px, 640px));
+  left: calc(max(0px, (100% - var(--container)) / 2) + clamp(20px, 4vw, 40px));
+  transition: top .35s ease, left .35s ease, font-size .35s ease, color .35s ease;
+}
+.site-header.is-scrolled .brand-float {
+  top: calc((var(--header-h) - 14px * 1.65) / 2);
+  font-size: 14px;
+}
+/* Leave the left side of the header free for the docked brand */
+@media (min-width: 961px) {
+  .has-brand .header-inner { padding-left: calc(clamp(20px, 4vw, 40px) + 220px + 32px); }
+}
+@media (max-width: 639px) {
+  .site-header .brand-float, .site-header.is-scrolled .brand-float {
+    top: calc((var(--header-h) - 14px * 1.65) / 2);
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand-float { transition: none; }
+}
 
 .main-nav ul { display: flex; gap: 30px; margin: 0; padding: 0; list-style: none; }
 .main-nav a {
@@ -188,6 +216,8 @@ p { margin: 0 0 1em; }
 .hero-body { flex: 1; display: flex; align-items: flex-end; padding-top: calc(var(--header-h) + 40px); padding-bottom: 56px; }
 .hero-brand { margin: 0 0 18px; color: #D9A066; font-family: var(--font-mono); font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
 .hero h1 { max-width: 15ch; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+/* Keeps the space the brand label used to take above the title */
+.hero h1 { margin-top: calc(.85rem * 1.65 + 18px); }
 .hero .lede { max-width: 46ch; margin: 24px 0 34px; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: rgba(245,242,236,.9); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
