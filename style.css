@@ -379,3 +379,9 @@ img.photo { width: 100%; height: auto; object-fit: cover; border: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 .btn-mail { text-transform: none; letter-spacing: 0; padding-inline: 14px; overflow-wrap: anywhere; text-align: center; }
+
+/* References on the steel band */
+.section--steel .ref-list { border-top-color: var(--line-dark); }
+.section--steel .ref { border-bottom-color: var(--line-dark); }
+.section--steel .ref-desc { color: rgba(245,242,236,.7); }
+.section--steel .ref a.ref-name:hover { color: #E0B27F; }
