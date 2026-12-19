@@ -26,7 +26,7 @@ done
 for a in szolgaltatasok referenciak rolunk kapcsolat; do grep -q "id=\"$a\"" index.html || f "index.html: section #$a missing"; done
 for s in $services; do grep -q "href=\"$s.html\"" index.html || f "index.html: no link to $s"; done
 grep -q 'src="img/hero.jpg"' index.html || f "index.html: hero image missing"
-grep -q 'Fire-Work Safety Kft.</p>' index.html || f "index.html: brand above title missing"
+for p in $pages; do grep -q 'brand-float"><a href="index.html">Fire-Work Safety Kft.</a></p>' "$p" || f "$p: brand home link missing"; done
 grep -q '2008-ban' index.html && grep -q '25 év' index.html || f "index.html: stats missing"
 n=$(grep -c '<li class="ref"' index.html); [ "$n" = 30 ] || f "index.html: $n references, want 30"
 [ "$(grep -c 'target="_blank" rel="noopener"' index.html)" = 8 ] || f "index.html: want 8 client links (dead ones unlinked 2026-12-19)"

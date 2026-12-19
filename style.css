@@ -113,6 +113,8 @@ p { margin: 0 0 1em; }
   left: calc(max(0px, (100% - var(--container)) / 2) + clamp(20px, 4vw, 40px));
   transition: top .35s ease, left .35s ease, font-size .35s ease, color .35s ease;
 }
+.brand-float a { text-decoration: none; transition: color .25s ease; }
+.brand-float a:hover { color: var(--paper); }
 .site-header.is-scrolled .brand-float,
 .no-hero .site-header .brand-float {
   top: calc((var(--header-h) - 14px * 1.65) / 2);
