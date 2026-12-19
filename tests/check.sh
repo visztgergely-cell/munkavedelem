@@ -29,7 +29,7 @@ grep -q 'src="img/hero.jpg"' index.html || f "index.html: hero image missing"
 grep -q 'Fire-Work Safety Kft.</p>' index.html || f "index.html: brand above title missing"
 grep -q '2008-ban' index.html && grep -q '25 év' index.html || f "index.html: stats missing"
 n=$(grep -c '<li class="ref"' index.html); [ "$n" = 30 ] || f "index.html: $n references, want 30"
-[ "$(grep -c 'target="_blank" rel="noopener"' index.html)" = 20 ] || f "index.html: want 20 client links"
+[ "$(grep -c 'target="_blank" rel="noopener"' index.html)" = 8 ] || f "index.html: want 8 client links (dead ones unlinked 2026-12-19)"
 
 grep -l 'Ésszerűbb' *.html >/dev/null 2>&1 && f "'Ésszerűbb' still present"
 grep -q 'Észszerűbb' tuzvedelem.html || f "tuzvedelem.html: 'Észszerűbb' missing"
