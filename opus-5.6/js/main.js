@@ -190,7 +190,17 @@
 
     $$('.call__tel').forEach((el, i) => gsap.from(el, { xPercent: i % 2 ? 14 : -14, ease: 'none', scrollTrigger: { trigger: '.call', start: 'top bottom', end: 'top 15%', scrub: true } }));
 
-    if ($('.footer__word')) gsap.fromTo('.footer__word', { '--fill': '0%' }, { '--fill': '100%', ease: 'none', scrollTrigger: { trigger: '.footer__word', start: 'top 98%', end: 'bottom 100%', scrub: true } });
+    // measured live on every scroll, so it always ends fully orange even if the page height has changed
+    const word = $('.footer__word');
+    if (word) {
+      const fill = () => {
+        const r = word.getBoundingClientRect(), atEnd = scrollY + innerHeight >= html.scrollHeight - 4;
+        word.style.setProperty('--fill', (atEnd ? 100 : clamp((innerHeight - r.top) / r.height, 0, 1) * 100) + '%');
+      };
+      addEventListener('scroll', fill, { passive: true }); addEventListener('resize', fill);
+      new ResizeObserver(fill).observe(document.body);
+      fill();
+    }
 
     addEventListener('load', () => ScrollTrigger.refresh());
   }
