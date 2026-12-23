@@ -334,12 +334,15 @@
       let dist = view[5] + Math.sin(Math.PI * f) * (i === 0 ? 0 : 7);
       const squat = clamp((W / H - .5) * 2.6, 0, .3);
       dist *= portrait ? lerp(1.42 + squat, 1.3 + squat, clamp(p, 0, 1)) : clamp(1.62 / (W / H), 1, 1.35);
+      // the home page has the service list on the right: step back and move the model left of it
+      const list = !portrait && W > 960 && !!document.querySelector('.rail');
+      if (list) dist *= lerp(1.2, 1.16, clamp(p, 0, 1));
       const az = (view[3] + cx * 5 + orbit) * Math.PI / 180, el = (view[4] - cy * 3) * Math.PI / 180;
       camera.position.set(view[0] + Math.sin(az) * Math.cos(el) * dist, view[1] + Math.sin(el) * dist, view[2] + Math.cos(az) * Math.cos(el) * dist);
       camera.lookAt(view[0], view[1], view[2]);
       // keep the text side free: model to the right on wide screens, to the top on tall ones
       if (portrait) camera.setViewOffset(W, H, 0, H * (.23 + clamp((W / H - .5) * .5, 0, .05)), W, H);
-      else camera.setViewOffset(W, H, -W * lerp(.2, .19, clamp(p, 0, 1)), 0, W, H);
+      else camera.setViewOffset(W, H, -W * (list ? lerp(.165, .115, clamp(p, 0, 1)) : lerp(.2, .19, clamp(p, 0, 1))), 0, W, H);
     }
 
     function draw(ms) {

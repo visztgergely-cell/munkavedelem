@@ -113,7 +113,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .92; le
 .is-storm .stage::after { opacity: var(--veil, 0); }
 
 .hero, .step { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: 92px var(--pad) 48px; }
-.has-stage .step { min-height: 125vh; min-height: 125svh; }
+.has-stage .step { min-height: 125vh; min-height: 125svh; scroll-margin-top: calc(-12.5svh - 84px); }
 .hero { pointer-events: none; }
 .hero a { pointer-events: auto; }
 .hero h1 { font-size: clamp(3.2rem, min(8.6vw, 17.5svh), 12rem); line-height: .86; }
@@ -128,15 +128,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: .92; le
 html:not(.has-stage) .step { gap: 5vw; min-height: 0; padding-block: 3.5rem; border-top: 1px solid var(--line); }
 html:not(.has-stage) .step__photo { display: block; flex: 1; aspect-ratio: 16 / 10; object-fit: cover; min-width: 0; }
 
-.rail { display: none; }
+/* service list: its own layer above the sections, so it stays clickable at every stop */
+.rail-wrap { display: none; }
 @media (min-width: 961px) {
-  .has-stage .rail { position: absolute; display: flex; flex-direction: column; right: calc(var(--pad) - 14px); top: 50%; transform: translateY(-50%); z-index: 2; }
-  .rail a { display: flex; align-items: center; justify-content: flex-end; height: 34px; padding: 0 14px; text-decoration: none; }
-  .rail a::after { content: ""; width: 22px; height: 3px; background: var(--tour-ink); opacity: .35; transition: width .4s var(--ease), opacity .3s, background-color .3s; }
-  .rail span { margin-right: .8rem; padding: .1rem .5rem; font-size: 1rem; font-weight: 700; color: var(--ink); background: var(--card); opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .35s var(--ease); pointer-events: none; white-space: nowrap; }
-  .rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: none; }
-  .rail a:hover::after { opacity: 1; }
-  .rail a[aria-current]::after { width: 44px; opacity: 1; background: var(--paint); }
+  .has-stage .rail-wrap { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .rail { position: sticky; top: 0; display: flex; align-items: center; justify-content: flex-end; height: 100vh; height: 100svh; padding: 76px var(--pad) 0; }
+  .rail nav { padding: .4rem; background: var(--card); color: var(--ink); border-radius: 3px; pointer-events: auto; }
+  .rail a { display: flex; align-items: center; height: clamp(32px, 5.6svh, 46px); padding: 0 1rem; font-weight: 700; font-size: 1.0625rem; line-height: 1; text-decoration: none; white-space: nowrap; border-radius: 2px; transition: background-color .25s; }
+  .rail a:hover { background: var(--fog); }
+  .rail a[aria-current] { background: var(--paint); }
+  .rail a:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 }
 
 /* tall screens: model on top, words at the bottom */
@@ -145,7 +146,7 @@ html:not(.has-stage) .step__photo { display: block; flex: 1; aspect-ratio: 16 / 
   .stage::after { background: linear-gradient(0deg, var(--night) 34%, rgba(27, 41, 53, .8) 46%, rgba(27, 41, 53, 0) 58%); }
   .has-stage .hero, .has-stage .step { align-items: flex-end; }
   .has-stage .hero { padding-bottom: 2.2rem; }
-  .has-stage .step { min-height: 135svh; padding-bottom: calc(17.5svh + 2.2rem); }
+  .has-stage .step { min-height: 135svh; scroll-margin-top: calc(-17.5svh - 84px); padding-bottom: calc(17.5svh + 2.2rem); }
   .hero h1 { font-size: clamp(3rem, min(16.2vw, 10.5svh), 9rem); }
   .step__in { width: 100%; max-width: 38rem; }
   .step h2 { font-size: clamp(2.7rem, min(12.4vw, 7.6svh), 6rem); }
@@ -200,12 +201,15 @@ html:not(.has-stage) .step__photo { display: block; flex: 1; aspect-ratio: 16 / 
 
 /* ---------- Referenciák ---------- */
 .clients { padding: var(--gap) var(--pad); background: var(--card); }
-.refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem clamp(1.4rem, 2.8vw, 3rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.refs li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; }
-.refs .n { font: 700 clamp(2rem, 4.1vw, 4.2rem)/1.08 var(--display); }
+/* alphabetical, read down the columns; rows line up across them (30 clients: 3 x 10 or 2 x 15) */
+.refs { display: grid; grid-template-rows: repeat(10, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: clamp(2rem, 4.4vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.refs li { padding: .95rem 0 1rem; border-top: 1px solid var(--line); }
+.refs .n { display: block; width: fit-content; font: 700 clamp(1.6rem, 2.1vw, 2.2rem)/1.08 var(--display); text-wrap: balance; }
 .refs a.n { text-decoration: underline; text-decoration-color: var(--paint); text-decoration-thickness: 3px; text-underline-offset: .14em; transition: color .25s; }
 .refs a.n:hover { color: var(--paint-deep); }
-.refs .d { color: var(--ink-2); font-size: 1rem; }
+.refs .d { display: block; margin-top: .3rem; color: var(--ink-2); font-size: 1rem; line-height: 1.35; }
+@media (max-width: 1100px) { .refs { grid-template-rows: repeat(15, auto); } }
+@media (max-width: 640px) { .refs { display: block; } .refs li { padding: .75rem 0 .8rem; } }
 
 /* ---------- Kapcsolat ---------- */
 .call { padding: var(--gap) var(--pad); background: var(--paint); color: var(--ink); overflow: clip; }

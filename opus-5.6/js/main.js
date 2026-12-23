@@ -66,6 +66,7 @@
     if (steps.length) {
       const re = () => { measure(); update(); };
       addEventListener('resize', re); addEventListener('load', re);
+      new ResizeObserver(re).observe($('.tour'));
       document.fonts && document.fonts.ready.then(re);
     }
     if (fixed === 5) {
@@ -74,7 +75,11 @@
   }
 
   /* ---------- "Mi vonatkozik Önre?" ---------- */
+  // the choices are kept for the visit, so the home page and the Munkavédelem page show the same ones
   function checker() {
+    const KEY = 'fws-checker';
+    const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
+    const save = on => { try { sessionStorage.setItem(KEY, JSON.stringify(on)); } catch { /* storage blocked: the list still works */ } };
     $$('.checker').forEach(root => {
       const sync = () => {
         let n = 0;
@@ -85,8 +90,14 @@
         }));
         $('.checker__none', root).hidden = n > 0;
       };
-      root.addEventListener('change', sync);
-      sync();
+      const restore = () => {
+        const on = load();
+        if (Array.isArray(on)) $$('input', root).forEach(i => { i.checked = on.includes(i.value); });
+        sync();
+      };
+      root.addEventListener('change', () => { save($$('input:checked', root).map(i => i.value)); sync(); });
+      addEventListener('pageshow', restore); // also when coming back with the browser's back button
+      restore();
     });
   }
 
@@ -134,7 +145,9 @@
       if (!t) return;
       e.preventDefault();
       history.replaceState(null, '', a.getAttribute('href'));
-      l.scrollTo(t, { duration: 1.5, onComplete: () => { if (t.id === 'main') t.focus({ preventScroll: true }); } });
+      // a tour stop is centred on screen: that is where the camera has arrived
+      const r = t.getBoundingClientRect(), stop = t.matches('.step');
+      l.scrollTo(stop ? r.top + scrollY + (r.height - innerHeight) / 2 : t, { duration: 1.5, onComplete: () => { if (t.id === 'main') t.focus({ preventScroll: true }); } });
     }));
     return l;
   }
@@ -167,7 +180,11 @@
     $$('.facts strong').forEach(el => gsap.from(el, { xPercent: -12, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
 
     const refs = $$('.refs li');
-    if (refs.length) gsap.fromTo(refs, { opacity: .16 }, { opacity: 1, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.refs', start: 'top 85%', end: 'bottom 75%', scrub: true } });
+    if (refs.length) {
+      gsap.set(refs, { opacity: .16 });
+      const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); gsap.to(e.target, { opacity: 1, duration: .8, ease: 'power2.out' }); } }), { rootMargin: '0px 0px -10% 0px' });
+      refs.forEach(li => seen.observe(li));
+    }
 
     $$('.big-list li').forEach(li => gsap.from(li, { '--draw': 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 94%' } }));
 
