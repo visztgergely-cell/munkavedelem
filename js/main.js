@@ -118,19 +118,11 @@
     matchMedia('(min-width: 961px)').addEventListener('change', e => e.matches && set(false));
   }
 
+  // the bar always stays on screen; it gets a solid background as soon as content starts moving under it
   function nav() {
     const el = $('.nav');
-    let last = scrollY;
-    const on = () => {
-      const y = scrollY;
-      el.classList.toggle('is-solid', !$('.tour') || y > innerHeight * .4);
-      if (Math.abs(y - last) > 6) {
-        el.classList.toggle('is-hidden', y > last && y > 300 && !html.classList.contains('menu-open') && !el.contains(document.activeElement));
-        last = y;
-      }
-    };
+    const on = () => el.classList.toggle('is-solid', !$('.tour') || scrollY > 40);
     addEventListener('scroll', on, { passive: true });
-    el.addEventListener('focusin', () => el.classList.remove('is-hidden'));
     on();
   }
 
