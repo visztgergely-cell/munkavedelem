@@ -5,171 +5,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Érintésvédelmi felülvizsgálatok | Fire-Work Safety Kft.</title>
   <meta name="description" content="Felülvizsgálatok elvégeztetése a létesítmény üzemeltetőjének kötelezettsége!">
-  <meta name="theme-color" content="#1C1A17">
+  <meta name="theme-color" content="#d9dfe2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314202b'/%3E%3Cpath d='M5 21a11 11 0 0 1 22 0z' fill='%23f2500f'/%3E%3Crect x='3' y='21' width='26' height='3' fill='%23f2500f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;family=Work+Sans:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Sofia+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="no-hero">
+<body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
 
-<a class="skip-link" href="#main">Ugrás a tartalomra</a>
-
-<header class="site-header has-brand">
-  <p class="hero-brand brand-float"><a href="index.html">Fire-Work Safety Kft.</a></p>
-  <div class="container header-inner">
-    <nav class="main-nav" id="fomenu" aria-label="Főmenü">
-      <ul>
-        <li><a href="index.html#rolunk">Rólunk</a></li>
-        <li><a href="index.html#referenciak">Referenciák</a></li>
-        <li><a href="index.html#szolgaltatasok">Szolgáltatások</a></li>
-        <li><a href="index.html#kapcsolat">Kapcsolat</a></li>
-      </ul>
-      <p class="nav-phones"><a href="tel:+36209541018">+36-20-954-1018</a><a href="tel:+36206653685">+36-20-665-3685</a></p>
-    </nav>
-    <p class="header-phones">
-      <a href="tel:+36209541018">+36-20-954-1018</a>
-      <a href="tel:+36206653685">+36-20-665-3685</a>
-    </p>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="fomenu" aria-label="Menü megnyitása"><span></span></button>
-  </div>
+<header class="nav">
+  <a class="nav__brand" href="index.html">Fire-Work Safety Kft.</a>
+  <nav class="nav__links" aria-label="Főmenü">
+    <a href="index.html#szolgaltatasok">Szolgáltatások</a>
+    <a href="index.html#rolunk">Rólunk</a>
+    <a href="index.html#referenciak">Referenciák</a>
+    <a href="index.html#kapcsolat">Kapcsolat</a>
+  </nav>
+  <a class="nav__tel" href="tel:+36209541018">+36-20-954-1018</a>
+  <a class="nav__tel" href="tel:+36206653685">+36-20-665-3685</a>
+  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü megnyitása"><i></i><i></i></button>
 </header>
-
-<main id="main">
+<div class="menu" id="menu" data-lenis-prevent>
+  <nav aria-label="Mobil menü">
+    <a href="index.html#szolgaltatasok">Szolgáltatások</a>
+    <ul class="menu__services">
+      <li><a href="munkavedelem.html">Munkavédelem</a></li>
+      <li><a href="tuzvedelem.html">Tűzvédelem</a></li>
+      <li><a href="kornyezetvedelem.html">Környezetvédelem</a></li>
+      <li><a href="erintesvedelem.html" aria-current="page">Érintésvédelem</a></li>
+      <li><a href="villamvedelem.html">Villámvédelem</a></li>
+      <li><a href="munkaegeszsegugy.html">Munkaegészségügy</a></li>
+      <li><a href="oktatas.html">Oktatás</a></li>
+      <li><a href="tanfolyamok.html">Tanfolyamok</a></li>
+      <li><a href="engedelyek.html">Telepengedélyek</a></li>
+    </ul>
+    <a href="index.html#rolunk">Rólunk</a>
+    <a href="index.html#referenciak">Referenciák</a>
+    <a href="index.html#kapcsolat">Kapcsolat</a>
+  </nav>
+  <p><a href="tel:+36209541018">+36-20-954-1018</a><a href="tel:+36206653685">+36-20-665-3685</a></p>
+</div>
+<main id="main" tabindex="-1">
   <section class="page-hero">
-    <div class="container">
-      <p class="crumbs mono"><a href="index.html">Kezdőlap</a><span aria-hidden="true">/</span><a href="index.html#szolgaltatasok">Szolgáltatások</a><span aria-hidden="true">/</span><span>04</span></p>
-      <h1 data-reveal data-split>Érintés&shy;védelmi felül&shy;vizsgálatok</h1>
+    <div class="stage-wrap"><div class="stage"><canvas data-station="4" aria-hidden="true"></canvas></div></div>
+    <div class="page-hero__in">
+      <h1><span class="line"><span>Érintés&shy;védelmi felül&shy;vizsgálatok</span></span></h1>
+      <div class="page-hero__rest"><p>Felülvizsgálatok elvégeztetése a létesítmény üzemeltetőjének kötelezettsége!</p></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="svc-intro" data-reveal>
-        <p class="mono">Érintésvédelmi felülvizsgálatok</p>
-        <p class="svc-lead">Felülvizsgálatok elvégeztetése a létesítmény üzemeltetőjének kötelezettsége!</p>
-        <p>Az érintésvédelmi szabványossági felülvizsgálatok elvégzésének gyakoriságát az MSZ 2364-610 és a 22/2005. (XII. 21.) FMM rendelet határozza meg.</p>
-      </div>
+  <section class="service">
+    <div class="service__intro">
+      <p>Az érintésvédelmi szabványossági felülvizsgálatok elvégzésének gyakoriságát az MSZ 2364-610 és a 22/2005. (XII. 21.) FMM rendelet határozza meg.</p>
+    </div>
+    <div class="service__grid">
+      <div class="service__side">
+        <figure class="photo"><img src="img/szolg-erintesvedelem.jpg" alt="Érintésvédelmi mérés műszerrel egy elosztószekrényen" width="1000" height="633" loading="lazy"></figure>
 
-      <div class="svc-split">
-        <div class="svc-media">
-          <div class="media-frame" style="--cover: var(--paper)">
-            <img class="photo" src="img/szolg-erintesvedelem.jpg" alt="Érintésvédelmi mérés műszerrel egy elosztószekrényen" width="1000" height="633" loading="lazy" decoding="async">
-          </div>
-          <div class="prose">
-            <ul class="ticks" data-reveal>
+      </div>
+      <div class="service__main">
+        <ul class="big-list">
               <li>Kommunális létesítmények és lakóépületek, nyaralók, valamint a 30 kW-nál nem nagyobb névleges csatlakozású ipari és kereskedelmi létesítmények villamos berendezéseit 6 évente.</li>
               <li>Minden más helyen 3 évente.</li>
               <li>Villamos kéziszerszámokat 1 évente felül kell vizsgálni.</li>
             </ul>
             <p>Minden új létesítmény villamos berendezéseit üzembe helyezés előtt felül kell vizsgálni, továbbá minden 25 A-nél nagyobb névleges áramerősségű áramkör bővítésekor a bővítéssel érintett részt.</p>
-          </div>
-        </div>
-        <div class="prose">
-          <h2 data-reveal>Érintésvédelmi felülvizsgálat, mérés</h2>
+        <h2 data-rise>Érintésvédelmi felülvizsgálat, mérés</h2>
           <p>A helyszíni mérés és felülvizsgálat után a jegyzőkönyv az MSZ 2364 sz. szabvány előírásai szerint készül. A felülvizsgálati minősítő iratok érvényessége mindig az adott év utolsó napján jár le, és 3 évig érvényes. A vizsgálatot végző vezető mérőink több mint 10 éves szakmai gyakorlattal rendelkeznek.</p>
           <p>A jegyzőkönyv tartalmazza a részletes mérési eredményeket:</p>
-          <ol class="numbered">
+          <ol class="big-list">
             <li>védővezetős hálózat „földelés” mérése,</li>
             <li>törpefeszültségű rendszerek mérése,</li>
             <li>kettős és megerősített szigetelésű berendezések minősítése.</li>
           </ol>
-        </div>
-      </div>
-
-      <div class="others">
-        <h2 data-reveal data-split>További szolgáltatások</h2>
-      <div class="ledger ledger--light">
-        <a class="ledger-row" href="munkavedelem.html" data-reveal="slide">
-          <span class="ledger-code mono">01</span>
-          <h3>Munkavédelem</h3>
-          <p>Némi aggodalommal gondol arra, mi lesz, ha a munkavédelmi felügyelőség kopogtat az ajtaján?</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="tuzvedelem.html" data-reveal="slide">
-          <span class="ledger-code mono">02</span>
-          <h3>Tűzvédelem</h3>
-          <p>A tűzvédelem elsődleges feladata a megelőzés. Egyszerűbb és olcsóbb megelőzni a bajt, mint utána kapkodni.</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="kornyezetvedelem.html" data-reveal="slide">
-          <span class="ledger-code mono">03</span>
-          <h3>Környezetvédelem</h3>
-          <p>Nem ismeri a környezetvédelmi jogszabályokat? Nem látja át, milyen adatszolgáltatási kötelezettségei vannak?</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="villamvedelem.html" data-reveal="slide">
-          <span class="ledger-code mono">05</span>
-          <h3>Villámvédelmi felülvizsgálatok</h3>
-          <p>A villámvédelem szabványossági felülvizsgálatának gyakoriságát a 26/2005. (V. 28.) OTSZ BM rendelet, valamint az ÖTM 9/2008. (II. 22.) rendelet határozza meg.</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="munkaegeszsegugy.html" data-reveal="slide">
-          <span class="ledger-code mono">06</span>
-          <h3>Munkaegészségügyi feladatok</h3>
-          <p>Most a célvizsgálat során az OMMF ellenőrzi, hogy a foglalkozás-egészségügy közreműködött-e.</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="oktatas.html" data-reveal="slide">
-          <span class="ledger-code mono">07</span>
-          <h3>Oktatás</h3>
-          <p>Az oktatások célja, hogy megismertessük a dolgozókat a szakterületekre vonatkozó biztonsági-, környezeti-, munka- és tűzvédelmi előírásokkal, követelményekkel.</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="tanfolyamok.html" data-reveal="slide">
-          <span class="ledger-code mono">08</span>
-          <h3>Tanfolyamok megszervezése és teljes körű lebonyolítása</h3>
-          <p>Elsősegély-tanfolyam, tűzvédelmi szakvizsga, könnyű- és nehézgépkezelői tanfolyam.</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="ledger-row" href="engedelyek.html" data-reveal="slide">
-          <span class="ledger-code mono">09</span>
-          <h3>Telepengedélyek, működési engedélyek teljes körű intézése</h3>
-          <p>Elfoglalt? Sokat dolgozik? Elege van a sorban állásból? Mi segítünk Önnek!</p>
-          <span class="ledger-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
       </div>
     </div>
   </section>
-  <div class="contact-bar">
-    <div class="container">
-      <p>Hívjon minket!</p>
-      <div class="acts">
-        <a class="tel" href="tel:+36209541018">+36-20-954-1018</a>
-        <a class="tel" href="tel:+36206653685">+36-20-665-3685</a>
-        <a class="btn btn-primary" href="mailto:info@munkavedelemcenter.hu">E-mail küldése</a>
-      </div>
-    </div>
-  </div>
-</main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <p class="footer-brand">Fire-Work Safety Kft.</p>
-      </div>
-      <div>
-        <p class="mono">Telefon</p>
-        <ul class="footer-list">
-          <li><a href="tel:+36209541018">+36-20-954-1018</a></li>
-          <li><a href="tel:+36206653685">+36-20-665-3685</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="mono">E-mail és fax</p>
-        <ul class="footer-list">
-          <li><a href="mailto:info@munkavedelemcenter.hu">info@munkavedelemcenter.hu</a></li>
-          <li>Fax: +36-26-301-658</li>
-          <li>Fax: +36-26-310-446</li>
-        </ul>
-      </div>
+  <section class="others">
+    <h2 class="h2" data-rise>További szolgáltatások</h2>
+    <ul>
+      <li><a href="munkavedelem.html">Munkavédelem</a></li>
+      <li><a href="tuzvedelem.html">Tűzvédelem</a></li>
+      <li><a href="kornyezetvedelem.html">Környezetvédelem</a></li>
+      <li><a href="villamvedelem.html">Villám&shy;védelmi felül&shy;vizsgálatok</a></li>
+      <li><a href="munkaegeszsegugy.html">Munka&shy;egészségügyi feladatok</a></li>
+      <li><a href="oktatas.html">Oktatás</a></li>
+      <li><a href="tanfolyamok.html">Tanfolyamok megszervezése és teljes körű lebonyolítása</a></li>
+      <li><a href="engedelyek.html">Telep&shy;engedélyek, működési engedélyek teljes körű intézése</a></li>
+    </ul>
+  </section>
+  <aside class="bar" aria-label="Kapcsolat">
+    <p>Hívjon minket!</p>
+    <div>
+      <a href="tel:+36209541018">+36-20-954-1018</a>
+      <a href="tel:+36206653685">+36-20-665-3685</a>
+      <a class="mail" href="mailto:info@munkavedelemcenter.hu">E-mail küldése</a>
     </div>
-    <p class="footer-base">© Fire-Work Safety Kft.</p>
+  </aside>
+</main>
+<footer class="footer">
+  <div class="footer__top">
+    <div>
+      <h2>Szolgáltatásaink</h2>
+      <ul class="footer__services">
+        <li><a href="munkavedelem.html">Munkavédelem</a></li>
+        <li><a href="tuzvedelem.html">Tűzvédelem</a></li>
+        <li><a href="kornyezetvedelem.html">Környezetvédelem</a></li>
+        <li><a href="erintesvedelem.html">Érintésvédelmi felülvizsgálatok</a></li>
+        <li><a href="villamvedelem.html">Villámvédelmi felülvizsgálatok</a></li>
+        <li><a href="munkaegeszsegugy.html">Munkaegészségügyi feladatok</a></li>
+        <li><a href="oktatas.html">Oktatás</a></li>
+        <li><a href="tanfolyamok.html">Tanfolyamok megszervezése és teljes körű lebonyolítása</a></li>
+        <li><a href="engedelyek.html">Telepengedélyek, működési engedélyek teljes körű intézése</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Kapcsolat</h2>
+      <ul>
+        <li><a href="tel:+36209541018">+36-20-954-1018</a></li>
+        <li><a href="tel:+36206653685">+36-20-665-3685</a></li>
+        <li><a href="mailto:info@munkavedelemcenter.hu">info@munkavedelemcenter.hu</a></li>
+        <li>Fax: +36-26-301-658</li>
+        <li>Fax: +36-26-310-446</li>
+      </ul>
+    </div>
   </div>
+  <p class="footer__word" aria-hidden="true">Fire-Work Safety</p>
+  <small>© Fire-Work Safety Kft.</small>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

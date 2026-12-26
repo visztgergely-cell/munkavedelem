@@ -11,7 +11,7 @@ for p in $pages; do
   [ -f "$p" ] || { f "$p missing"; continue; }
   grep -q '<title>[^<]\+</title>' "$p" || f "$p: no title"
   grep -q '<meta name="description" content="[^"]\+"' "$p" || f "$p: no meta description"
-  grep -q 'class="skip-link"' "$p" || f "$p: no skip link"
+  grep -q 'class="skip"' "$p" || f "$p: no skip link"
   for a in szolgaltatasok referenciak rolunk kapcsolat; do
     grep -q "href=\"\(index.html\)\?#$a\"" "$p" || f "$p: menu link #$a missing"
   done
@@ -25,10 +25,9 @@ done
 # anchors on the main page
 for a in szolgaltatasok referenciak rolunk kapcsolat; do grep -q "id=\"$a\"" index.html || f "index.html: section #$a missing"; done
 for s in $services; do grep -q "href=\"$s.html\"" index.html || f "index.html: no link to $s"; done
-grep -q 'src="img/hero.jpg"' index.html || f "index.html: hero image missing"
-for p in $pages; do grep -q 'brand-float"><a href="index.html">Fire-Work Safety Kft.</a></p>' "$p" || f "$p: brand home link missing"; done
+for p in $pages; do grep -qE 'class="nav__brand" href="(#top|index.html)">Fire-Work Safety Kft.</a>' "$p" || f "$p: brand home link missing"; done
 grep -q '2008-ban' index.html && grep -q '25 év' index.html || f "index.html: stats missing"
-n=$(grep -c '<li class="ref"' index.html); [ "$n" = 30 ] || f "index.html: $n references, want 30"
+n=$(sed -n '/<ul class="refs">/,/<\/ul>/p' index.html | grep -o '<li' | wc -l); [ "$n" = 30 ] || f "index.html: $n references, want 30"
 [ "$(grep -c 'target="_blank" rel="noopener"' index.html)" = 8 ] || f "index.html: want 8 client links (dead ones unlinked 2026-12-19)"
 
 grep -l 'Ésszerűbb' *.html >/dev/null 2>&1 && f "'Ésszerűbb' still present"
@@ -50,8 +49,8 @@ chk index.html "1993. évi XCIII. törvény"
 chk index.html "info@munkavedelemcenter.hu"
 chk index.html "+36-26-310-446"
 
-grep -q ':focus-visible' style.css || f "style.css: no :focus-visible"
-grep -q 'prefers-reduced-motion' style.css || f "style.css: no reduced-motion rule"
+grep -q ':focus-visible' css/style.css || f "css/style.css: no :focus-visible"
+grep -q 'prefers-reduced-motion' css/style.css || f "css/style.css: no reduced-motion rule"
 
 [ $fail = 0 ] && echo OK
 exit $fail
